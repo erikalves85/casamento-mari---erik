@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casamento Mari & Erik</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #7f1225;
+  --secondary: #FFD700;
+  --bg-light: #faf2ca;
+  --text-light: #7f1225;
+  --menu-text: #faf2ca;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cormorant Garamond', serif;}
+body{display:flex;height:100vh;background:var(--bg-light);overflow:hidden;position:relative;}
+
+/* Sidebar */
+.sidebar{width:250px;background:var(--primary);color:var(--menu-text);display:flex;flex-direction:column;z-index:2;}
+.sidebar ul{list-style:none;padding:20px 0;flex:1;}
+.sidebar ul li{padding:15px 20px;display:flex;align-items:center;cursor:pointer;transition:0.2s;color:var(--menu-text);}
+.sidebar ul li:hover{background:rgba(255,255,255,0.2);}
+.sidebar ul li i{margin-right:15px;min-width:20px;text-align:center;font-size:18px;}
+
+/* Main content */
+.main-content{flex:1;padding:20px;overflow-y:auto;color:var(--text-light);position:relative;z-index:1;}
+.section{display:none;animation:fadeIn 0.6s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Imagem principal */
+#imagem-principal{display:block;max-width:80%;height:auto;margin:20px auto;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+
+/* Lista de convidados e presentes */
+.familia-card{background:#7f1225;padding:15px;margin-bottom:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.familia-card h3{color:#faf2ca;margin-bottom:8px;}
+.familia-card ul{list-style:none;padding-left:0;}
+.familia-card li{margin-bottom:5px;display:flex;align-items:center;color:#faf2ca;}
+.familia-card li input{margin-right:10px;transform:scale(1.2);cursor:pointer;transition:0.3s;}
+.familia-card li input:checked{transform:scale(1.4) rotate(10deg);}
+
+/* Botões */
+button{padding:10px 15px;border:none;border-radius:6px;background:var(--primary);color:#fff;cursor:pointer;margin:5px;transition:0.3s;}
+button:hover{background:var(--secondary);color:#000;transform:scale(1.05);}
+
+/* Botão WhatsApp */
+.whatsapp-btn{padding:8px 12px;background:#25D366;color:#fff;border:none;border-radius:6px;cursor:pointer;margin:10px 0;transition:0.3s;}
+.whatsapp-btn:hover{background:#128C7E;transform:scale(1.05);}
+
+/* Corações e pétalas */
+#efeitos{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:0;}
+.coracao{position:absolute;font-size:18px;color:#7f1225;animation:caindo 6s linear infinite;}
+.petala{position:absolute;width:10px;height:10px;background:#ffb6c1;border-radius:50%;animation:caindo 5s linear infinite;}
+@keyframes caindo{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+
+/* Responsive */
+@media(max-width:768px){
+  body{flex-direction:column;}
+  .sidebar{width:100%;flex-direction:row;overflow-x:auto;}
+  .sidebar ul{display:flex;flex-direction:row;}
+  .sidebar ul li{flex:1;text-align:center;}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Corações e pétalas caindo -->
+<div id="efeitos"></div>
+
+<div class="sidebar">
+  <ul>
+    <li data-section="inicio"><i class="fas fa-home"></i><span>Início</span></li>
+    <li data-section="nossa-historia"><i class="fas fa-book"></i><span>Nossa História</span></li>
+    <li data-section="galeria"><i class="fas fa-camera"></i><span>Galeria</span></li>
+    <li data-section="mural"><i class="fas fa-qrcode"></i><span>Mural</span></li>
+    <li data-section="presentes"><i class="fas fa-gift"></i><span>Presentes</span></li>
+    <li data-section="convidados"><i class="fas fa-users"></i><span>Convidados</span></li>
+  </ul>
+</div>
+
+<div class="main-content">
+
+  <div id="inicio" class="section active">
+    <h1>Bem-vindos ao Casamento de Mari & Erik!</h1>
+    <img id="imagem-principal" src="imagem/NOS.jpg" alt="Nosso Dia">
+    <p>Marque sua presença e escolha seu presente.</p>
+  </div>
+
+  <div id="nossa-historia" class="section">
+    <h1>Nossa História</h1>
+    <p>Tudo começou com um encontro na praia…<br> 
+    Foi apenas um dia juntos, mas o suficiente para deixar marcas que o tempo não apagou.<br>
+    💍 Sim, vamos nos casar!</p>
+  </div>
+
+  <div id="galeria" class="section">
+    <h1>Galeria de Fotos</h1>
+    <p>Adicione aqui suas fotos e vídeos.</p>
+  </div>
+
+  <div id="mural" class="section">
+    <h1>Mural de Fotos</h1>
+    <p>Escaneie o QR Code para enviar fotos:</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://seusite.com/camera-vintage&size=200x200" alt="QR Code">
+  </div>
+
+  <div id="presentes" class="section">
+    <h1>Lista de Presentes</h1>
+    <div class="familia-card">
+      <ul>
+        <li><input type="checkbox"> Conjunto de Taças</li>
+        <li><input type="checkbox"> Jogo de Talheres</li>
+        <li><input type="checkbox"> Filtro de Café</li>
+        <li><input type="checkbox"> Panela de Pressão</li>
+        <li><input type="checkbox"> Conjunto de Pratos</li>
+      </ul>
+    </div>
+    <button onclick="salvarPresentes()">Salvar Presentes</button>
+  </div>
+
+  <div id="convidados" class="section">
+    <h1>Lista de Convidados</h1>
+    <div class="familia-card">
+      <h3>Família Silva</h3>
+      <ul>
+        <li><input type="checkbox"> João Silva</li>
+        <li><input type="checkbox"> Maria Silva</li>
+      </ul>
+    </div>
+    <div class="familia-card">
+      <h3>Família Oliveira</h3>
+      <ul>
+        <li><input type="checkbox"> Carlos Oliveira</li>
+        <li><input type="checkbox"> Ana Oliveira</li>
+      </ul>
+    </div>
+    <button class="whatsapp-btn" onclick="confirmarPresenca()">Confirmar Presença</button>
+  </div>
+
+</div>
+
+<script>
+// Menu lateral
+document.querySelectorAll('.sidebar ul li').forEach(li=>{
+  li.addEventListener('click',()=>{
+    const sectionId = li.getAttribute('data-section');
+    document.querySelectorAll('.main-content .section').forEach(sec=>sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+  });
+});
+
+// WhatsApp presença
+function confirmarPresenca(){
+  let familias = [];
+  document.querySelectorAll('#convidados .familia-card').forEach(familia=>{
+    let nome = familia.querySelector('h3')?.innerText || '';
+    let confirmados = [];
+    familia.querySelectorAll('input[type=checkbox]').forEach(input=>{
+      if(input.checked) confirmados.push(input.parentElement.textContent.trim());
+    });
+    if(confirmados.length>0) familias.push(`${nome}: ${confirmados.join(', ')}`);
+  });
+  if(familias.length===0){alert('Marque pelo menos um convidado.'); return;}
+  let mensagem = `Confirmo a minha presença: ${familias.join(' | ')}`;
+  let numero = '5513981225963';
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, '_blank');
+}
+
+// Salvar presentes
+function salvarPresentes(){
+  let presentes = [];
+  document.querySelectorAll('#presentes input[type=checkbox]').forEach(input=>{
+    if(input.checked) presentes.push(input.parentElement.textContent.trim());
+  });
+  if(presentes.length===0){alert('Marque pelo menos um presente.'); return;}
+  alert('Presentes salvos: ' + presentes.join(', '));
+}
+
+// Criar corações e pétalas
+function criarEfeitos(){
+  const efeitos = document.getElementById('efeitos');
+  for(let i=0;i<20;i++){
+    const c = document.createElement('div');
+    c.classList.add('coracao');
+    c.innerText='❤️';
+    c.style.left=Math.random()*window.innerWidth+'px';
+    c.style.animationDuration=(4+Math.random()*4)+'s';
+    efeitos.appendChild(c);
+  }
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.classList.add('petala');
+    p.style.left=Math.random()*window.innerWidth+'px';
+    p.style.animationDuration=(3+Math.random()*4)+'s';
+    efeitos.appendChild(p);
+  }
+}
+criarEfeitos();
+</script>
+
+</body>
+</html>
